@@ -26,7 +26,7 @@ from isaacsim.core.utils.prims import define_prim, get_prim_at_path
 from omni.physx import get_physx_simulation_interface
 
 from .config_loader import get_articulation_props, get_physics_properties, get_robot_joint_properties, parse_env_config
-
+from pxr import UsdGeom, Gf
 
 class PolicyController(BaseController):
     """
@@ -52,11 +52,16 @@ class PolicyController(BaseController):
         usd_path: Optional[str] = None,
         position: Optional[np.ndarray] = None,
         orientation: Optional[np.ndarray] = None,
+        scale = 1.0
     ) -> None:
         prim = get_prim_at_path(prim_path)
 
         if not prim.IsValid():
             prim = define_prim(prim_path, "Xform")
+            if scale :
+                xform = UsdGeom.Xformable(prim)
+                scale_op = xform.AddScaleOp()
+                scale_op.Set(Gf.Vec3f(scale,scale,scale)) 
             if usd_path:
                 prim.GetReferences().AddReference(usd_path)
             else:
