@@ -75,6 +75,9 @@ name = "isaacsim.examples.interactive.surface_gripper"
 name = "isaacsim.examples.interactive.quadruped"
 
 [[python.module]]
+name = "isaacsim.examples.interactive.bittle"
+
+[[python.module]]
 name = "isaacsim.examples.interactive.user_examples"
 
 [[python.module]]
